@@ -1,0 +1,205 @@
+:root{
+  --bg: #0e1d26;        /* fundo principal */
+  --bg-2: #0b1620;      /* tom mais escuro pro degradê */
+  --accent: #d64b3a;    /* laranja/vermelho dos botões */
+  --accent-2: #e56353;  /* variação para hover */
+  --text: #e7eef4;      /* texto principal */
+  --muted: #a9b8c6;     /* texto secundário */
+  --card: rgba(15, 30, 38, .68); /* vidro fosco */
+  --radius: 16px;
+  --shadow-1: 0 10px 30px rgba(0,0,0,.35);
+  --shadow-2: 0 15px 50px rgba(0,0,0,.45);
+}
+
+.hero{
+  position: relative;
+  min-height: 40vh;               /* altura do topo */
+  display: grid;
+  place-items: end center;        /* conteúdo interno no fundo */
+  overflow: visible;
+}
+
+/* imagem de fundo */
+.hero-bg{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.05) contrast(1.05);
+  transform: translateZ(0);
+}
+
+/* degradê para "fundir" com o restante da página */
+.hero-overlay{
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0) 40%, var(--bg) 100%);
+  pointer-events: none;
+}
+
+.hero::after{
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  transform: translateX(-50%);
+  width: min(100%, 1200px);
+  height: 24px;
+  filter: blur(12px);
+  background: radial-gradient(60% 100% at 50% 0%, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 70%);
+  pointer-events: none;
+}
+
+
+/* LOGO maior + em “medalhão” que cruza a linha */
+.logo-badge{
+  position: absolute;
+  left: 50%;
+  bottom: -56px;                  /* negativo = entra na seção de baixo */
+  transform: translateX(-50%);
+  width: clamp(120px, 8vw + 90px, 220px);
+  aspect-ratio: 1 / 1;
+  background: radial-gradient(90% 90% at 50% 40%, #152833 0%, #0e1d26 100%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--accent);
+  box-shadow: 0 12px 30px rgba(0,0,0,.45), inset 0 6px 18px rgba(255,255,255,.06);
+  z-index: 5;
+}
+
+.logo-badge img{
+  width: 72%;
+  height: auto;
+  display: block;
+}
+
+
+*{ box-sizing: border-box; margin:0; padding:0; }
+html, body{ height:100%; }
+body{
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  color: var(--text);
+  font-family: "Montserrat", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Importando a fonte Sports World */
+@font-face {
+  font-family: 'Sports World';
+  src: url('font/sports_world/Sports\ World-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #0a1a2a; /* fundo escuro */
+  color: white;
+  text-align: center;
+}
+
+/* Banner */
+.banner {
+  background: url("vista-noturna-de-um-estadio-de-futebol_23-2151976043.avif") no-repeat center center;
+  background-size: cover;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.banner img {
+  max-width: 180px;
+}
+
+/* Título */
+h1 {
+  font-family: 'Sports World', sans-serif;
+  font-size: 36px;
+  color: #e74c3c;
+  margin: 20px 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Slogan */
+p {
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+.container{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(80px, 8vw, 120px) 20px 60px; /* espaço em cima p/ não colidir com a logo */
+}
+
+.card{
+  margin-top: 10px;               /* compensa a logo “pendurada” */
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  backdrop-filter: blur(8px);     /* vidro fosco */
+  -webkit-backdrop-filter: blur(8px);
+  padding: clamp(24px, 4vw, 40px);
+  text-align: center;
+}
+
+.card h1{
+  font-size: clamp(28px, 3.8vw, 48px);
+  letter-spacing: .06em;
+  font-weight: 800;
+  color: var(--text);
+  text-shadow: 0 1px 0 rgba(0,0,0,.2);
+}
+
+.subtitle{
+  margin: 10px auto 24px;
+  font-size: clamp(14px, 1.6vw, 18px);
+  color: var(--muted);
+}
+
+.actions{
+  display: grid;
+  gap: 14px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.btn{
+  display: block;
+  text-decoration: none;
+  text-align: center;
+  font-weight: 700;
+  padding: 14px 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent) 0%, #b33d2f 100%);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(214, 75, 58, .35);
+  border: 1px solid rgba(255,255,255,.08);
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, filter .18s ease;
+}
+
+.btn:hover{
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%);
+  box-shadow: 0 10px 24px rgba(214, 75, 58, .45);
+  filter: saturate(1.05);
+}
+
+.btn:active{
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(0,0,0,.35) inset;
+}
+
+.btn:focus-visible{
+  outline: 3px solid rgba(214, 75, 58, .55);
+  outline-offset: 2px;
+  transition: outline .12s ease;
+}
+
